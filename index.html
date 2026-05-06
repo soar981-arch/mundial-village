@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mundial Village | Reserva online</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--gold:#D4AF37;--bg:#0f0f0f;--card:#1c1c1c}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:'Poppins',sans-serif;background:var(--bg);color:#fff}
+    header{padding:60px 20px;text-align:center;background:#000}
+    header h1{color:var(--gold);font-size:3em;margin:0}
+    header p{opacity:.8}
+    .btn{background:var(--gold);color:#000;padding:12px 20px;border:none;border-radius:10px;font-weight:600;cursor:pointer}
+    section{padding:50px 20px;text-align:center}
+    .menu{display:flex;flex-wrap:wrap;justify-content:center;gap:20px}
+    .card{background:var(--card);padding:20px;border-radius:15px;width:250px}
+    form{max-width:400px;margin:auto;background:var(--card);padding:20px;border-radius:15px}
+    input,select{width:100%;padding:10px;margin:10px 0;border-radius:8px;border:none}
+    footer{background:#000;text-align:center;padding:20px}
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Mundial Village 🌍</h1>
+  <p>Vuelta al mundo en tres platos</p>
+  <button class="btn" onclick="scrollToReserva()">Reservar ahora</button>
+</header>
+
+<section>
+  <h2>Experiencia</h2>
+  <p>Viaja por Japón, el mundo árabe y Francia sin salir de tu mesa.</p>
+</section>
+
+<section>
+  <h2>Nuestras Culturas</h2>
+  <div class="menu">
+    <div class="card"><h3>🍣 Japón</h3><p>Sushi fresco</p></div>
+    <div class="card"><h3>🥙 Árabe</h3><p>Sabores intensos</p></div>
+    <div class="card"><h3>🌮 Francia</h3><p>Tacos modernos</p></div>
+  </div>
+</section>
+
+<section id="reserva">
+  <h2>Reserva tu mesa</h2>
+  <form id="reservaForm">
+    <input type="text" id="nombre" placeholder="Nombre" required />
+    <input type="email" id="email" placeholder="Email" required />
+    <input type="date" id="fecha" required />
+    <input type="time" id="hora" required />
+    <select id="personas" required>
+      <option value="">Personas</option>
+      <option>1</option>
+      <option>2</option>
+      <option>3</option>
+      <option>4</option>
+      <option>5+</option>
+    </select>
+    <button type="submit" class="btn">Confirmar reserva</button>
+  </form>
+  <p id="mensaje"></p>
+</section>
+
+<footer>
+  <p>© 2026 Mundial Village</p>
+</footer>
+
+<script>
+function scrollToReserva(){document.getElementById('reserva').scrollIntoView({behavior:'smooth'})}
+
+const form = document.getElementById('reservaForm');
+form.addEventListener('submit', function(e){
+  e.preventDefault();
+
+  const nombre = document.getElementById('nombre').value;
+  const fecha = document.getElementById('fecha').value;
+  const hora = document.getElementById('hora').value;
+
+  // Guardar reserva en localStorage (simulación realista)
+  const reservas = JSON.parse(localStorage.getItem('reservas') || '[]');
+  reservas.push({nombre, fecha, hora});
+  localStorage.setItem('reservas', JSON.stringify(reservas));
+
+  document.getElementById('mensaje').innerText = `✅ Reserva confirmada para ${nombre} el ${fecha} a las ${hora}`;
+  form.reset();
+});
+</script>
+
+</body>
+</html>
